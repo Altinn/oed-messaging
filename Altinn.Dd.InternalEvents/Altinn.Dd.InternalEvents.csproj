@@ -8,10 +8,6 @@
 
   <PropertyGroup>
     <PackageId>Altinn.Dd.InternalEvents</PackageId>
-    <!-- Version a local pack produces. The release workflow overrides it from the
-         internalevents-v* tag, so this only needs to track what is being prepared.
-         2.5.1 because the only change is XML documentation - no API change. -->
-    <Version>2.5.1</Version>
     <Authors>Digitaliseringsdirektoratet</Authors>
     <Company>Digitaliseringsdirektoratet</Company>
     <PackageTags>digdir;altinn;oed;digitalt dødsbo;events</PackageTags>

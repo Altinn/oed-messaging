@@ -11,10 +11,6 @@
 
     <!-- NuGet metadata -->
     <PackageId>Altinn.Dd.Tests.SonarGate</PackageId>
-    <!-- 2.1.0: history/ reads are scoped to this gate's own snapshots, so a sibling gate
-         writing into the same folder cannot break summary regeneration. Consumers must
-         take this before adding Altinn.Dd.Tests.DependencyGate. -->
-    <Version>2.1.0</Version>
     <Authors>Digitaliseringsdirektoratet</Authors>
     <Company>Digitaliseringsdirektoratet</Company>
     <PackageTags>sonarqube;quality-gate;testcontainers;altinn;digitalt-dodsbo</PackageTags>

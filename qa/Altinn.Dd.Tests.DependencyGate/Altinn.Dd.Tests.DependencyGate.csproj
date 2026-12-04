@@ -12,17 +12,6 @@
 
     <!-- NuGet metadata -->
     <PackageId>Altinn.Dd.Tests.DependencyGate</PackageId>
-    <!-- 1.0.1: judge the audit on whether a JSON report came back, not on the exit
-         code. `dotnet list` exits non-zero when any project is unevaluable while
-         still reporting fully on the rest, which silently skipped the audit in the
-         two repos wrapping an npm client in an .esproj. -->
-    <!-- 1.0.2: 1.0.1 was pushed but never became available on nuget.org - accepted and
-         then lost, after which retries were swallowed by the skip-duplicate flag. Same code,
-         new version, so there is something to publish. -->
-    <!-- 1.0.3: disable MSBuild node reuse for subprocesses - a reused node held the output
-         pipe open, so every run waited out the 10-minute timeout and skipped. Also accept the
-         SDK 11 wording for an .esproj ("is not a PackageReference project"). -->
-    <Version>1.0.3</Version>
     <Authors>Digitaliseringsdirektoratet</Authors>
     <Company>Digitaliseringsdirektoratet</Company>
     <PackageTags>nuget;vulnerability;dependencies;quality-gate;altinn;digitalt-dodsbo</PackageTags>
