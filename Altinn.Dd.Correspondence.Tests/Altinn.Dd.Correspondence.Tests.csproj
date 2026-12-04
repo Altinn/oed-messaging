@@ -28,11 +28,11 @@
 		  <PrivateAssets>all</PrivateAssets>
 		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
-		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.14" />
+		<PackageReference Include="Microsoft.Extensions.Http" Version="10.0.15" />
 		<PackageReference Include="NSubstitute" Version="6.2.0" />
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.14" />
-		<PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.14" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.15" />
 		<PackageReference Include="Altinn.ApiClients.Maskinporten" Version="10.2.1" />
 	</ItemGroup>
 
