@@ -6,7 +6,7 @@ Releases are cut by pushing a `dependencygate-v<version>` tag; the release workf
 package version from the tag. Add changes under `Unreleased` and replace that with the version and
 date when the tag is pushed.
 
-## Unreleased
+## [1.1.0] - 2026-12-04
 
 - Targets `net11.0` and `net10.0`.
 - Xunit.SkippableFact 1.5.85.

@@ -6,7 +6,7 @@ Releases are cut by pushing a `sonargate-v<version>` tag; the release workflow t
 version from the tag. Add changes under `Unreleased` and replace that with the version and date
 when the tag is pushed.
 
-## Unreleased
+## [2.4.0] - 2026-12-04
 
 - Targets `net11.0` and `net10.0`.
 - Azure.Identity 1.21.0, Azure.Storage.Blobs 12.30.2, Testcontainers 4.17.0,
