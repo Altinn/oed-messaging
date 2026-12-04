@@ -4,7 +4,7 @@ A .NET library for sending, searching and retrieving correspondence through the 
 Correspondence API. This library follows Altinn 3 patterns for HttpClient registration with
 Maskinporten authentication.
 
-Targets `net10.0`, `net9.0` and `net8.0`.
+Targets `net11.0` and `net10.0`.
 
 See the [changelog](https://github.com/Altinn/oed-messaging/blob/main/Altinn.Dd.Correspondence/CHANGELOG.md)
 for what changed in each release.
@@ -515,7 +515,7 @@ The new package keeps the same high-level service contract while simplifying the
 
 ### Prerequisites
 - `Altinn.Dd.Correspondence` 3.0.0 or later
-- .NET 8.0, 9.0 or 10.0
+- .NET 10.0 or 11.0
 - Maskinporten integration configured in your app
 
 ### Step 1: Update Package References
@@ -611,7 +611,7 @@ The workflow will automatically:
 
 ### Workflow Features
 
-- **Target frameworks**: Builds for `net10.0`, `net9.0` and `net8.0`
+- **Target frameworks**: Builds for `net11.0` and `net10.0`
 - **Testing**: Runs all unit and integration tests before packaging
 - **Debug symbols**: Includes `.snupkg` files for debugging
 - **Artifact upload**: Non-tagged builds create downloadable artifacts

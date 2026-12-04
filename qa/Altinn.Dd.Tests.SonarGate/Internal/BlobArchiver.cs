@@ -83,7 +83,7 @@ internal sealed class BlobArchiver
             // also holds DependencyGate's deps-*.json, which sort after every timestamp and carry
             // no commitSha, so only names matching this gate's own pattern count.
             string? newest = null;
-            await foreach (var item in _container.GetBlobsAsync(prefix: $"{_projectKey}/history/"))
+            await foreach (var item in _container.GetBlobsAsync(new GetBlobsOptions { Prefix = $"{_projectKey}/history/" }))
             {
                 if (!IsSonarSnapshot(item.Name)) continue;
                 if (newest is null || string.CompareOrdinal(item.Name, newest) > 0)

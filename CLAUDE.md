@@ -5,7 +5,7 @@ Guidance for Claude Code (claude.ai/code) in this repository.
 ## Coding Conventions
 
 - **Backend**: `var` for local variables, expression-bodied members where concise, PascalCase for types/methods/properties, camelCase for parameters/locals, _underscore prefix for private fields. Collections initialized with collection initializers, where readable. Use `async/await` for async code. Use `record` types for immutable data models where appropriate. Never use ConfigureAwait on async code (the NSwag-generated client is exempt).
-- **Language version**: `Altinn.Dd.Correspondence` targets `net10.0;net9.0;net8.0` and sets no `<LangVersion>`, so each target compiles with its default (C# 12 on `net8.0`). A language feature newer than C# 12 breaks the `net8.0` build of that library.
+- **Language version**: `Altinn.Dd.Correspondence` targets `net11.0;net10.0` and sets no `<LangVersion>`, so each target compiles with its default (C# 14 on `net10.0`). A language feature newer than C# 14 breaks the `net10.0` build of that library.
 - **Testing**: xUnit, NSubstitute, `RichardSzalay.MockHttp`.
 
 ## Source control

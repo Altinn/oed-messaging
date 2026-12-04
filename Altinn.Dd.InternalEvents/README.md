@@ -13,7 +13,7 @@ type string and the JSON shape without copying either between repositories.
 dotnet add package Altinn.Dd.InternalEvents
 ```
 
-Targets `net10.0`. No package dependencies beyond the base class library.
+Targets `net11.0` and `net10.0`. No package dependencies beyond the base class library.
 
 ## Event types
 

@@ -118,7 +118,7 @@ new code until they are fixed.
 - `xunit` + `xunit.runner.visualstudio` — the test framework
 - `Xunit.SkippableFact` — pulled in transitively for the `[SkippableFact]` attribute
 
-Targets `net10.0`.
+Targets `net11.0` and `net10.0`.
 
 
 ## SAS token

@@ -15,6 +15,11 @@ what a caller has to change; longer migration notes belong in the README, linked
 
 See [Breaking changes in 3.0.0](README.md#breaking-changes-in-300) for migration examples.
 
+### Since 3.0.0-rc.7
+
+- Targets `net11.0` and `net10.0`. `net9.0` and `net8.0` are dropped because they are out of support;
+  a caller on .NET 8 or 9 has to move to .NET 10 or later.
+
 ### Since 3.0.0-rc.3
 
 - `DdCorrespondenceDetails.ReplyOptions` and `Models.ReplyOption`: links Altinn shows as buttons on

@@ -99,7 +99,7 @@ internal sealed class SonarDatabaseStore
             string? latestSha = null;
             var hasLatest = false;
             await foreach (var item in _container.GetBlobsAsync(
-                               traits: BlobTraits.Metadata, prefix: _latestBlob))
+                               new GetBlobsOptions { Traits = BlobTraits.Metadata, Prefix = _latestBlob }))
             {
                 if (item.Name != _latestBlob) continue;
                 hasLatest = true;
@@ -108,7 +108,7 @@ internal sealed class SonarDatabaseStore
 
             var backups = new List<(string Name, string? CommitSha)>();
             await foreach (var item in _container.GetBlobsAsync(
-                               traits: BlobTraits.Metadata, prefix: $"{_backupPrefix}/"))
+                               new GetBlobsOptions { Traits = BlobTraits.Metadata, Prefix = $"{_backupPrefix}/" }))
                 backups.Add((item.Name, item.Metadata.TryGetValue(CommitShaMetadata, out var sha) ? sha : null));
 
             return OrderCandidates(hasLatest ? _latestBlob : null, latestSha, backups);

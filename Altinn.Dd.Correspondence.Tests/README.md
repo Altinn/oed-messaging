@@ -129,4 +129,4 @@ dotnet test --collect:"XPlat Code Coverage"
 - No test makes a real API call; the Maskinporten token exchange is mocked alongside the
   correspondence endpoints in the integration test.
 - The integration test generates a throwaway RSA JWK per run, so it needs no credentials.
-- These tests run on `net10.0` only, while the library itself also targets `net9.0` and `net8.0`.
+- These tests run on `net11.0` only, while the library itself also targets `net10.0`.
