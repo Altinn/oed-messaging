@@ -6,7 +6,7 @@
       "EncodedJwk": "YOUR_BASE64_ENCODED_JWK_HERE",
       "EnableDebugLogging": false
     },
-    "ResourceId": "oed-correspondence",
+    "ResourceId": "digdir-dd-correspondence",
     "Environment": "Development"
   }
 }
@@ -27,7 +27,7 @@
  * 2. CONFIGURE THIS FILE
  *    a) Replace "YOUR_CLIENT_ID_HERE" with your Maskinporten client ID
  *    b) Replace "YOUR_BASE64_ENCODED_JWK_HERE" with the base64-encoded JWK
- *    c) Update "oed-correspondence,digdir" to your "resourceId,senderOrg"
+ *    c) Update "digdir-dd-correspondence,digdir" to your "resourceId,senderOrg"
  * 
  * 3. FOR PRODUCTION
  *    Change these settings:

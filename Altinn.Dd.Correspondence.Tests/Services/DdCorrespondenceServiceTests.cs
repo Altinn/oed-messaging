@@ -55,7 +55,7 @@ public class DdCorrespondenceServiceTests
     [Fact]
     public async Task Search_ForwardsToTheSearchHandlerAlone()
     {
-        var query = new Query(ResourceId: "oed-correspondence", Role: CorrespondencesRoleType.Sender);
+        var query = new Query(ResourceId: "digdir-dd-correspondence", Role: CorrespondencesRoleType.Sender);
         var expected = CorrespondenceResult<IEnumerable<Guid>>.Success([Guid.NewGuid()]);
         _search.Handle(query).Returns(expected);
 
@@ -104,7 +104,7 @@ public class DdCorrespondenceServiceTests
     // overview the get handler returns.
 
     private static CorrespondenceOverview AnOverview(params ExternalReference[] references) => new(
-        ResourceId: "oed-correspondence",
+        ResourceId: "digdir-dd-correspondence",
         SendersReference: "reference",
         MessageSender: null,
         Content: null,

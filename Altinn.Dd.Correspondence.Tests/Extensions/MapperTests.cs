@@ -66,7 +66,7 @@ public class MapperTests
 
         var overview = new CorrespondenceOverviewExt
         {
-            ResourceId = "oed-correspondence",
+            ResourceId = "digdir-dd-correspondence",
             SendersReference = "caller-reference",
             MessageSender = "Sender",
             CorrespondenceId = correspondenceId,
@@ -116,7 +116,7 @@ public class MapperTests
 
         var dto = overview.ToDto();
 
-        Assert.Equal("oed-correspondence", dto.ResourceId);
+        Assert.Equal("digdir-dd-correspondence", dto.ResourceId);
         Assert.Equal(correspondenceId, dto.CorrespondenceId);
         Assert.Equal(CorrespondenceGet.CorrespondenceStatus.Read, dto.Status);
         Assert.True(dto.IgnoreReservation);
@@ -142,7 +142,7 @@ public class MapperTests
     {
         var overview = new CorrespondenceOverviewExt
         {
-            ResourceId = "oed-correspondence",
+            ResourceId = "digdir-dd-correspondence",
             SendersReference = "caller-reference",
             Notification = new InitializeCorrespondenceNotificationExt
             {
@@ -180,7 +180,7 @@ public class MapperTests
     {
         var overview = new CorrespondenceOverviewExt
         {
-            ResourceId = "oed-correspondence",
+            ResourceId = "digdir-dd-correspondence",
             SendersReference = "caller-reference"
         };
 

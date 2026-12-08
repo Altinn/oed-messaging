@@ -29,7 +29,7 @@ Add to your `appsettings.json`:
       "Environment": "test",
       "EncodedJwk": "your-base64-encoded-jwk"
     },
-    "ResourceId": "oed-correspondence",
+    "ResourceId": "digdir-dd-correspondence",
     "Environment": "Development"
   }
 }
@@ -41,7 +41,7 @@ Add to your `appsettings.json`:
 - `MaskinportenSettings.EncodedJwk`: Base64-encoded JWK of your Maskinporten client's secret
   (required unless you supply `EncodedX509` instead)
 - `MaskinportenSettings.EnableDebugLogging`: Optional flag to emit verbose Maskinporten diagnostics
-- `ResourceId`: Id of your registered resource in Resource Registry (e.g., "oed-correspondence") (required)
+- `ResourceId`: Id of your registered resource in Resource Registry (e.g., "digdir-dd-correspondence") (required)
 - `Environment`: Environment you target in Altinn 3 — `Development`, `Staging` or `Production`
   (optional, defaults to `Development`)
 
@@ -165,7 +165,7 @@ it names.
 using Altinn.Dd.Correspondence.Features.Search;
 using Altinn.Dd.Correspondence.Models;
 
-var query = new Query(ResourceId: "oed-correspondence", Role: CorrespondencesRoleType.Sender);
+var query = new Query(ResourceId: "digdir-dd-correspondence", Role: CorrespondencesRoleType.Sender);
 ```
 
 ### `Get(Request)` → `CorrespondenceResult<CorrespondenceOverview>`

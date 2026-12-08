@@ -17,7 +17,7 @@ namespace Altinn.Dd.Correspondence.Tests.Features;
 public class SearchHandlerTests
 {
     private static Query AValidQuery() => new(
-        ResourceId: "oed-correspondence",
+        ResourceId: "digdir-dd-correspondence",
         Role: CorrespondencesRoleType.Sender);
 
     [Fact]
@@ -73,7 +73,7 @@ public class SearchHandlerTests
         });
 
         Assert.True(result.IsSuccess, result.Error);
-        Assert.Contains("resourceId=oed-correspondence", harness.LastRequestQuery);
+        Assert.Contains("resourceId=digdir-dd-correspondence", harness.LastRequestQuery);
         Assert.Contains("sendersReference=caller-reference", harness.LastRequestQuery);
         // The enums go on the wire by their EnumMember name, not their numeric value.
         Assert.Contains("role=Sender", harness.LastRequestQuery);

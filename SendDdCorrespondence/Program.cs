@@ -119,7 +119,7 @@ try
         Console.WriteLine($"Send succeeded: {sendResult.Value!.SendersReference}");
         var query = new Query(
             Role: CorrespondencesRoleType.Sender,
-            ResourceId: "oed-correspondence", 
+            ResourceId: "digdir-dd-correspondence", 
             SendersReference: sendResult.Value!.SendersReference);
 
         var searchResult = await messagingService.Search(query);

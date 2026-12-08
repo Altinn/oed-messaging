@@ -18,7 +18,7 @@ public class GetHandlerTests
         var correspondenceId = Guid.NewGuid();
         using var harness = new HandlerHarness().RespondsWith(HttpMethod.Get, new CorrespondenceOverviewExt
         {
-            ResourceId = "oed-correspondence",
+            ResourceId = "digdir-dd-correspondence",
             SendersReference = "caller-reference",
             CorrespondenceId = correspondenceId,
             Status = CorrespondenceStatusExt.Published,
@@ -44,7 +44,7 @@ public class GetHandlerTests
         var dialogId = Guid.NewGuid();
         using var harness = new HandlerHarness().RespondsWith(HttpMethod.Get, new CorrespondenceOverviewExt
         {
-            ResourceId = "oed-correspondence",
+            ResourceId = "digdir-dd-correspondence",
             SendersReference = "caller-reference",
             CorrespondenceId = Guid.NewGuid(),
             Status = CorrespondenceStatusExt.Published,
@@ -83,7 +83,7 @@ public class GetHandlerTests
         var correspondenceId = Guid.NewGuid();
         using var harness = new HandlerHarness().RespondsWith(HttpMethod.Get, new CorrespondenceOverviewExt
         {
-            ResourceId = "oed-correspondence",
+            ResourceId = "digdir-dd-correspondence",
             SendersReference = "caller-reference",
             CorrespondenceId = correspondenceId
         });
