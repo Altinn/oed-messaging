@@ -6,6 +6,13 @@ Releases are cut by pushing a `sonargate-v<version>` tag; the release workflow t
 version from the tag. Add changes under `Unreleased` and replace that with the version and date
 when the tag is pushed.
 
+## [2.4.1] - 2026-12-08
+
+- SonarGate waits for its own analysis by the compute task id in the scanner's `report-task.txt`.
+  Since 2.3.0 a restored database made it return on the previous run's finished task, so every
+  run recorded the previous gate result and metrics, and stopped SonarQube before its own report
+  was processed.
+
 ## [2.4.0] - 2026-12-04
 
 - Targets `net11.0` and `net10.0`.

@@ -110,6 +110,11 @@ internal sealed class SonarGateRunner
             coverageReports = await collector.CollectAsync(forceCoverage);
         }
 
+        // A report-task.txt left by an earlier run would name that run's compute task.
+        var reportTaskFile = ReportTaskFile(qaTestsDir);
+        if (File.Exists(reportTaskFile))
+            File.Delete(reportTaskFile);
+
         _logger.Log("Beginning Sonar scan…");
         // Pass credentials directly to the scanner instead of minting a user token via
         // /api/user_tokens/generate — that endpoint rejected Basic auth on SonarQube 10.6.0-community
@@ -130,8 +135,9 @@ internal sealed class SonarGateRunner
 
         var api = new SonarQubeApi(sonarClient, _options.ProjectKey);
 
-        _logger.Log("Waiting for SonarQube compute task to finish…");
-        await api.WaitForComputeTaskAsync(ComputeTaskTimeout);
+        var computeTaskId = SonarQubeApi.ReadComputeTaskId(reportTaskFile);
+        _logger.Log($"Waiting for SonarQube compute task {computeTaskId} to finish…");
+        await api.WaitForComputeTaskAsync(computeTaskId, ComputeTaskTimeout);
 
         _logger.Log("Querying quality gate…");
         var gate = await api.FetchQualityGateAsync();
@@ -272,6 +278,13 @@ internal sealed class SonarGateRunner
             _logger.Log($"Saving the SonarQube database failed (non-fatal): {ex.Message}");
         }
     }
+
+    /// <summary>
+    /// Where <c>sonarscanner end</c>, run from <paramref name="scannerWorkingDir"/>, records the
+    /// compute task of the report it uploads.
+    /// </summary>
+    internal static string ReportTaskFile(string scannerWorkingDir)
+        => Path.Combine(scannerWorkingDir, ".sonarqube", "out", ".sonar", "report-task.txt");
 
     internal static string BeginArgs(
         SonarGateOptions options,

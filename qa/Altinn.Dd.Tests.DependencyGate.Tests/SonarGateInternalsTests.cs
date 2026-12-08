@@ -194,6 +194,85 @@ public class SonarGateInternalsTests : IDisposable
         Assert.Empty(add);
     }
 
+    [Fact]
+    public void ComputeTask_IdIsReadFromTheScannersReportTaskFile()
+    {
+        var file = SonarGateRunner.ReportTaskFile(_repo);
+        Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+        File.WriteAllLines(file,
+        [
+            "projectKey=oed-app",
+            "ceTaskId=098858f8-b93f-4fdc-9975-2ec6859fb0e7",
+            "ceTaskUrl=http://127.0.0.1:62844/api/ce/task?id=098858f8-b93f-4fdc-9975-2ec6859fb0e7",
+        ]);
+
+        Assert.Equal("098858f8-b93f-4fdc-9975-2ec6859fb0e7", SonarQubeApi.ReadComputeTaskId(file));
+    }
+
+    [Fact]
+    public void ComputeTask_FailsWithoutAReportTaskFile()
+        => Assert.Throws<SonarGateException>(
+            () => SonarQubeApi.ReadComputeTaskId(SonarGateRunner.ReportTaskFile(_repo)));
+
+    [Fact]
+    public void ComputeTask_FailsWhenTheReportTaskFileHasNoId()
+    {
+        var file = Path.Combine(_repo, "report-task.txt");
+        File.WriteAllLines(file, ["projectKey=oed-app"]);
+
+        Assert.Throws<SonarGateException>(() => SonarQubeApi.ReadComputeTaskId(file));
+    }
+
+    [Fact]
+    public async Task ComputeTask_WaitsForThisRunsTaskNotTheNewestFinishedOne()
+    {
+        // A restored database already holds the previous run's finished task. Returning on that
+        // one reads the gate and metrics before this run's report is processed.
+        var handler = new CeTaskHandler("new-task", "PENDING", "IN_PROGRESS", "SUCCESS");
+        using var client = new HttpClient(handler) { BaseAddress = new Uri("http://sonar") };
+
+        await new SonarQubeApi(client, "oed-app")
+            .WaitForComputeTaskAsync("new-task", TimeSpan.FromSeconds(10), TimeSpan.Zero);
+
+        Assert.Equal(3, handler.Polls);
+    }
+
+    [Theory]
+    [InlineData("FAILED")]
+    [InlineData("CANCELED")]
+    public async Task ComputeTask_FailsWhenThisRunsTaskFails(string status)
+    {
+        using var client = new HttpClient(new CeTaskHandler("new-task", status))
+        {
+            BaseAddress = new Uri("http://sonar"),
+        };
+
+        await Assert.ThrowsAsync<SonarGateException>(() => new SonarQubeApi(client, "oed-app")
+            .WaitForComputeTaskAsync("new-task", TimeSpan.FromSeconds(10), TimeSpan.Zero));
+    }
+
+    /// <summary>
+    /// Answers <c>/api/ce/task?id=</c> for one task with the given statuses in turn (the last one
+    /// repeats), and every other request, such as the activity of finished tasks, with 404.
+    /// </summary>
+    private sealed class CeTaskHandler(string taskId, params string[] statuses) : HttpMessageHandler
+    {
+        public int Polls { get; private set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            if (request.RequestUri!.PathAndQuery != $"/api/ce/task?id={taskId}")
+                return Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.NotFound));
+
+            var status = statuses[Math.Min(Polls++, statuses.Length - 1)];
+            return Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.OK)
+            {
+                Content = new StringContent($$"""{ "task": { "id": "{{taskId}}", "status": "{{status}}" } }"""),
+            });
+        }
+    }
+
     private CoverageCollector NewCollector(SonarGateOptions options)
         // The constructor does not log or run anything, so it needs neither collaborator.
         => new(options, _repo, _repo, logger: null!, process: null!);

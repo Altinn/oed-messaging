@@ -202,28 +202,48 @@ internal sealed class SonarQubeApi
                 $"SonarQube {path} failed: {(int)resp.StatusCode} {await resp.Content.ReadAsStringAsync()}");
     }
 
-    public async Task WaitForComputeTaskAsync(TimeSpan timeout)
+    /// <summary>
+    /// The Compute Engine task id that <c>sonarscanner end</c> wrote to its
+    /// <c>report-task.txt</c> for the report it just uploaded.
+    /// </summary>
+    internal static string ReadComputeTaskId(string reportTaskFile)
     {
-        // After `sonarscanner end`, SonarQube enqueues a Compute Engine task to process the report.
-        // Poll the activity endpoint until the latest task for the project is SUCCESS or FAILED.
+        if (!File.Exists(reportTaskFile))
+            throw new SonarGateException(
+                $"The scanner wrote no {reportTaskFile}, so the analysis it uploaded cannot be awaited.");
+
+        const string Key = "ceTaskId=";
+        var taskId = File.ReadLines(reportTaskFile)
+            .Where(line => line.StartsWith(Key, StringComparison.Ordinal))
+            .Select(line => line[Key.Length..].Trim())
+            .FirstOrDefault(id => id.Length > 0);
+        return taskId
+            ?? throw new SonarGateException($"{reportTaskFile} has no ceTaskId.");
+    }
+
+    /// <summary>
+    /// Waits for the Compute Engine task that processes this run's report. It has to be this
+    /// task by id: with a restored database the project's newest finished task is the previous
+    /// run's, so waiting for "the latest task" returns before this report is processed, and the
+    /// gate and metrics read afterwards are the previous run's.
+    /// </summary>
+    public async Task WaitForComputeTaskAsync(string taskId, TimeSpan timeout, TimeSpan? pollInterval = null)
+    {
         var deadline = DateTime.UtcNow + timeout;
         while (DateTime.UtcNow < deadline)
         {
-            using var resp = await _client.GetAsync($"/api/ce/activity?component={_projectKey}&onlyCurrents=true");
+            using var resp = await _client.GetAsync($"/api/ce/task?id={Uri.EscapeDataString(taskId)}");
             resp.EnsureSuccessStatusCode();
 
             using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
-            var tasks = doc.RootElement.GetProperty("tasks");
-            if (tasks.GetArrayLength() > 0)
-            {
-                var status = tasks[0].GetProperty("status").GetString();
-                if (status == "SUCCESS") return;
-                if (status == "FAILED" || status == "CANCELED")
-                    throw new SonarGateException($"SonarQube compute task ended with status {status}.");
-            }
-            await Task.Delay(TimeSpan.FromSeconds(2));
+            var status = doc.RootElement.GetProperty("task").GetProperty("status").GetString();
+            if (status == "SUCCESS") return;
+            if (status is "FAILED" or "CANCELED")
+                throw new SonarGateException($"SonarQube compute task {taskId} ended with status {status}.");
+
+            await Task.Delay(pollInterval ?? TimeSpan.FromSeconds(2));
         }
-        throw new TimeoutException($"SonarQube compute task did not finish within {timeout}.");
+        throw new TimeoutException($"SonarQube compute task {taskId} did not finish within {timeout}.");
     }
 
     public async Task<QualityGate> FetchQualityGateAsync()
