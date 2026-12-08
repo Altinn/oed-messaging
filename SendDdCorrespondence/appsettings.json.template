@@ -27,12 +27,12 @@
  * 2. CONFIGURE THIS FILE
  *    a) Replace "YOUR_CLIENT_ID_HERE" with your Maskinporten client ID
  *    b) Replace "YOUR_BASE64_ENCODED_JWK_HERE" with the base64-encoded JWK
- *    c) Update "digdir-dd-correspondence,digdir" to your "resourceId,senderOrg"
+ *    c) Set "ResourceId" to your correspondence resource id in Resource Registry
  * 
  * 3. FOR PRODUCTION
  *    Change these settings:
- *    - Environment: "prod" (instead of "test")
- *    - UseAltinnTestServers: false
+ *    - MaskinportenSettings:Environment: "prod" (instead of "test")
+ *    - Environment: "Production" (instead of "Development")
  * 
  * 4. USE USER SECRETS FOR DEVELOPMENT
  *    Instead of putting credentials in this file, use user secrets:
@@ -48,18 +48,14 @@
  * CONFIGURATION REFERENCE
  * =======================
  * 
- * Settings:
- *   CorrespondenceSettings: "resourceId,senderOrg" (REQUIRED)
- *     - resourceId: Your Altinn resource ID (created in Altinn Studio)
- *     - senderOrg: Your organization identifier
- *   
- *   UseAltinnTestServers: true|false (REQUIRED)
- *     - true: Use TT02 test environment (platform.tt02.altinn.no)
- *     - false: Use production environment (platform.altinn.no)
- *   
- *   CountryCode: "0192" (OPTIONAL, defaults to "0192" for Norway)
- *     - ISO 6523 ICD code for organization numbers
- * 
+ * DdConfig:
+ *   ResourceId: Your correspondence resource ID in Resource Registry (REQUIRED)
+ *     - Created in Altinn Studio resource admin, e.g. "digdir-dd-correspondence"
+ *
+ *   Environment: "Development", "Staging" or "Production" (OPTIONAL, defaults to "Development")
+ *     - Development and Staging: TT02 (platform.tt02.altinn.no)
+ *     - Production: platform.altinn.no
+ *
  * DdConfig:MaskinportenSettings:
  *   ClientId: Your Maskinporten client ID (REQUIRED)
  *     - Obtained from Samarbeidsportalen or Azure Key Vault
@@ -73,7 +69,7 @@
  *     - Obtained from Azure Key Vault
  * 
  * NOTES:
- * - Scope is hardcoded: "altinn:serviceowner altinn:correspondence.write"
+ * - Scope is hardcoded: "altinn:serviceowner altinn:correspondence.write altinn:correspondence.read"
  * - No need to configure Authority, TokenEndpoint, or other advanced settings
  * - The library handles all authentication automatically
 * - EnableDebugLogging can be toggled via configuration for temporary troubleshooting
