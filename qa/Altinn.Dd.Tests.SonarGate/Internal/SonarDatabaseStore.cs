@@ -36,7 +36,7 @@ namespace Altinn.Dd.Tests.SonarGate.Internal;
 /// The database holds the scanned source code, so the container these blobs live in must stay
 /// private.
 /// </summary>
-internal sealed class SonarDatabaseStore
+internal sealed partial class SonarDatabaseStore
 {
     /// <summary>Where the community image keeps its embedded H2 database.</summary>
     public const string ContainerDatabasePath = "/opt/sonarqube/data/sonar.mv.db";
@@ -86,7 +86,10 @@ internal sealed class SonarDatabaseStore
            + ".mv.db.gz";
 
     private static string ImageFolder(string sonarQubeImage)
-        => Regex.Replace(sonarQubeImage, "[^A-Za-z0-9._-]", "_");
+        => UnsafeFolderChars.Replace(sonarQubeImage, "_");
+
+    [GeneratedRegex("[^A-Za-z0-9._-]")]
+    private static partial Regex UnsafeFolderChars { get; }
 
     /// <summary>
     /// The databases to try, best first. Empty when there are none or the store can't be read, in

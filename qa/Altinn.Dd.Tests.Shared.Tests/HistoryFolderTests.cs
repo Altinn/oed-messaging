@@ -7,12 +7,13 @@ namespace Altinn.Dd.Tests.Shared.Tests;
 /// HistoryFolder is the piece that keeps two gates writing into one folder from breaking each
 /// other. Both failure modes it guards against are silent, so they are pinned here.
 /// </summary>
-public class HistoryFolderTests : IDisposable
+public partial class HistoryFolderTests : IDisposable
 {
-    private static readonly Regex Sonar =
-        new(@"^\d{8}-\d{6}\.json$", RegexOptions.CultureInvariant);
-    private static readonly Regex Deps =
-        new(@"^deps-\d{8}-\d{6}\.json$", RegexOptions.CultureInvariant);
+    [GeneratedRegex(@"^\d{8}-\d{6}\.json$", RegexOptions.CultureInvariant)]
+    private static partial Regex Sonar { get; }
+
+    [GeneratedRegex(@"^deps-\d{8}-\d{6}\.json$", RegexOptions.CultureInvariant)]
+    private static partial Regex Deps { get; }
 
     private readonly string _dir = Path.Combine(
         Path.GetTempPath(), "qa-gate-hf-" + Guid.NewGuid().ToString("N")[..8]);

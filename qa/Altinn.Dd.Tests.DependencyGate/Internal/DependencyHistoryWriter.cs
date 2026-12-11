@@ -18,7 +18,7 @@ namespace Altinn.Dd.Tests.DependencyGate.Internal;
 /// The blob layout is a cross-repo contract — oed-admin's /api/qa reads it — so this schema is
 /// additive-only from here on.
 /// </summary>
-internal sealed class DependencyHistoryWriter
+internal sealed partial class DependencyHistoryWriter
 {
     public const string SnapshotPrefix = "deps-";
 
@@ -27,8 +27,8 @@ internal sealed class DependencyHistoryWriter
     /// <see cref="HistoryFolder"/> so SonarGate's differently-shaped snapshots in the same folder
     /// are never picked up.
     /// </summary>
-    internal static readonly Regex SnapshotNamePattern =
-        new(@"^deps-\d{8}-\d{6}\.json$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    [GeneratedRegex(@"^deps-\d{8}-\d{6}\.json$", RegexOptions.CultureInvariant)]
+    internal static partial Regex SnapshotNamePattern { get; }
     public const string SummaryFileName = "deps-summary.md";
 
     private static readonly JsonSerializerOptions SnapshotJsonOptions = new()

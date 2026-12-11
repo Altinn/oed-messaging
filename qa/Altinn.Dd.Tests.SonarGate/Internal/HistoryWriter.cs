@@ -11,7 +11,7 @@ namespace Altinn.Dd.Tests.SonarGate.Internal;
 /// All paths are local to the consumer's QaTests folder; <see cref="BlobArchiver"/> then archives
 /// the snapshot and summary to blob storage.
 /// </summary>
-internal sealed class HistoryWriter
+internal sealed partial class HistoryWriter
 {
     private static readonly JsonSerializerOptions HistoryJsonOptions = new()
     {
@@ -57,8 +57,8 @@ internal sealed class HistoryWriter
     /// other gates whose snapshots have a different shape, so every read here is scoped through
     /// <see cref="HistoryFolder"/> — see its docs for what goes wrong otherwise.
     /// </summary>
-    internal static readonly Regex SnapshotNamePattern =
-        new(@"^\d{8}-\d{6}\.json$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    [GeneratedRegex(@"^\d{8}-\d{6}\.json$", RegexOptions.CultureInvariant)]
+    internal static partial Regex SnapshotNamePattern { get; }
 
     public void RegenerateSummary()
     {
