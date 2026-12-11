@@ -14,9 +14,9 @@
       },
       "Altinn.Dd.Tests.SonarGate": {
         "type": "Direct",
-        "requested": "[2.4.0, )",
-        "resolved": "2.4.0",
-        "contentHash": "ZtjvFCEqkKz3Yq2c7N3ODgfPupht8icPamNXjbZ2oqFqdCBkf8HnrcIi7VJ9ktDtH1TyejObmNK6gN6wGFIpuw==",
+        "requested": "[2.4.1, )",
+        "resolved": "2.4.1",
+        "contentHash": "Xfoix/q6Z6cTtG5MDFKi3pVn1PSzT0meHsLi5w0csioob9T/KZdfkriyKcj+rxTiYPKi0tPvxZKrcp9y2O9+0w==",
         "dependencies": {
           "Azure.Identity": "1.21.0",
           "Azure.Storage.Blobs": "12.30.2",
