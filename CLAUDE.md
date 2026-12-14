@@ -10,6 +10,8 @@ Guidance for Claude Code (claude.ai/code) in this repository.
 
 ## Source control
 - When committing, always include a **meaningful commit message**. If the message exceeds one line, use a short description in the first line, then a blank line, then a more detailed explanation. 
+- Write the subject as a plain imperative sentence, with no Conventional Commits type (`fix:`, `chore(deps):`). Start it with the oed issue the commit belongs to, written `Altinn/oed#<number>`, when it is obvious which issue that is: `Altinn/oed#1956 Store declaration PDFs in blob storage`. A commit made by squashing a branch carries the same tag.
+- The issue is obvious when the branch name carries the number (`feature/1962-nuget-updates` gives `Altinn/oed#1962`), or when the user, the conversation or the PR names it. In every other case, ask which issue the commit belongs to, or whether there is one, before committing: a branch without a number (`main`), more than one candidate issue, or an issue guessed from the topic of the change.
 - Use git rebase to squash multiple commits into one before merging a feature branch. 
 - Prefer trunk-based development, don't use feature branches and PRs if not necessary. 
 - Never ever discard any changes in the working tree without first committing or stashing them. Use `git stash` to temporarily save changes if you need to switch branches.
