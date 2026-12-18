@@ -1,5 +1,5 @@
 # Workflow for building and publishing Altinn.Dd.Tests.DependencyGate NuGet package
-name: Release DependencyGate Package
+name: Release QaTest DependencyGate Package
 permissions:
   contents: read
 
