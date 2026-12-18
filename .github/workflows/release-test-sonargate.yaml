@@ -1,5 +1,5 @@
 # Workflow for building and publishing Altinn.Dd.Tests.SonarGate NuGet package
-name: Release SonarGate Package
+name: Release QaTest SonarGate Package
 permissions:
   contents: read
 
